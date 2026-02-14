@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New India Christian Assembly</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{ scroll-behavior:smooth; }
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:#f4f7fb;
+    color:#333;
+    overflow-x:hidden;
+    animation:fadePage 1s ease;
+}
+
+@keyframes fadePage{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    padding:15px 0;
+    transition:0.3s ease;
+}
+
+nav.scrolled{
+    background:#0f2027;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.nav-wrapper{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo img{
+    width:50px;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{filter:drop-shadow(0 0 5px #ffd700);}
+    to{filter:drop-shadow(0 0 20px #ffd700);}
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#ffd700;
+}
+
+.menu-toggle{
+    display:none;
+    font-size:28px;
+    color:white;
+    cursor:pointer;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),
+    url("nica pic.jpeg") center/cover fixed no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    padding:0 20px;
+}
+
+.hero-content h1{
+    font-size:3.5rem;
+    font-weight:800;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:1.3rem;
+    color:#ffd700;
+}
+
+.hero-btn{
+    margin-top:30px;
+    padding:14px 40px;
+    background:#ffd700;
+    border:none;
+    border-radius:40px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero-btn:hover{
+    transform:scale(1.1);
+    background:white;
+}
+
+/* ================= SECTIONS ================= */
+
+section{
+    padding:120px 0;
+}
+
+section h2{
+    text-align:center;
+    font-size:2.5rem;
+    margin-bottom:40px;
+    color:#0f2027;
+}
+
+/* Scroll Reveal */
+.reveal{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ================= ABOUT ================= */
+
+.about-text{
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+    line-height:1.9;
+    font-size:1.1rem;
+}
+
+/* ================= LEADERSHIP ================= */
+
+.leader-card{
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    transition:0.4s;
+    max-width:600px;
+    margin:auto;
+}
+
+.leader-card:hover{
+    transform:translateY(-10px);
+}
+
+/* ================= VALUES ================= */
+
+.values-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.value-card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    transition:0.4s;
+    text-align:center;
+}
+
+.value-card:hover{
+    transform:translateY(-10px);
+}
+
+/* ================= LINKS ================= */
+
+.links-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.link-card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+.link-card:hover{
+    transform:translateY(-10px);
+}
+
+.link-card a{
+    text-decoration:none;
+    color:#0f2027;
+    font-weight:600;
+}
+
+/* ================= CONTACT ================= */
+
+.contact-box{
+    background:#0f2027;
+    color:white;
+    padding:60px 20px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.contact-box p{
+    margin-top:10px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#0f2027;
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    .nav-links{
+        position:absolute;
+        top:70px;
+        right:0;
+        background:#0f2027;
+        flex-direction:column;
+        width:200px;
+        padding:20px;
+        display:none;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .hero-content h1{
+        font-size:2rem;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav id="navbar">
+<div class="container nav-wrapper">
+<div class="logo">
+<img src="nica pic.jpeg" alt="Church Logo">
+<span style="color:white;font-weight:600;">NICA</span>
+</div>
+
+<div class="menu-toggle" id="menu-toggle">☰</div>
+
+<div class="nav-links" id="nav-links">
+<a href="#about">About</a>
+<a href="#leadership">Leadership</a>
+<a href="#values">Values</a>
+<a href="#links">Ministries</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-content reveal">
+<h1>Planting Happiness – Harvesting Smiles</h1>
+<p>Young. Energetic. Rooted in Christ.</p>
+<button class="hero-btn" onclick="document.getElementById('about').scrollIntoView()">Discover More</button>
+</div>
+</section>
+
+<section id="about">
+<div class="container reveal">
+<h2>Who We Are</h2>
+<div class="about-text">
+We are young and energetic. Some of us are quiet, some are loud. We are varied in shades, shapes, circumstances, aspirations, and opinions.
+
+<br><br>
+
+We are aware of our weaknesses and areas we are working on. Yet our aim is high — to grow, build family, make friends, and become the best version of ourselves.
+
+<br><br>
+
+We are united by two burning passions:
+
+<br><br>
+
+• A hunger to know Jesus and reflect Him.  
+<br>
+• A thirst to love through thick and thin — in deed and in truth.
+</div>
+</div>
+</section>
+
+<section id="leadership">
+<div class="container reveal">
+<h2>Leadership</h2>
+<div class="leader-card">
+<h3>Ps. Jacob Durairaj</h3>
+<p>Dedicated to preaching the Word of God and building a Christ-centered, loving community that reflects Jesus in both word and action.</p>
+</div>
+</div>
+</section>
+
+<section id="values">
+<div class="container reveal">
+<h2>Our Core Values</h2>
+<div class="values-grid">
+
+<div class="value-card">
+<h3>Faith</h3>
+<p>We believe in living out the Word of God with sincerity and conviction.</p>
+</div>
+
+<div class="value-card">
+<h3>Love</h3>
+<p>We strive to love one another deeply, reflecting Christ in our relationships.</p>
+</div>
+
+<div class="value-card">
+<h3>Community</h3>
+<p>We grow together, support one another, and build lasting spiritual family.</p>
+</div>
+
+<div class="value-card">
+<h3>Service</h3>
+<p>We demonstrate the Kingdom through outreach and acts of compassion.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="links">
+<div class="container reveal">
+<h2>Ministries & Links</h2>
+<div class="links-grid">
+
+<div class="link-card">
+<a href="https://www.youtube.com/@Judson_Levis" target="_blank">YouTube Channel</a>
+</div>
+
+<div class="link-card">
+<a href="https://amazon.in/s?i=stripbooks&rh=p_27:Judson Levis Durairaj&ref=dp_byline_sr_book_1" target="_blank">Books by Judson Levis Durairaj</a>
+</div>
+
+<div class="link-card">
+<a href="https://facebook.com/nicachennai" target="_blank">New India Christian Assembly</a>
+</div>
+
+<div class="link-card">
+<a href="https://facebook.com/Kirukkal-Children-Welfare-347023885381927" target="_blank">Kirukkal Children Welfare</a>
+</div>
+
+<div class="link-card">
+<a href="https://facebook.com/LeviPuppetStudio" target="_blank">Levi Puppet Studio</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container reveal">
+<div class="contact-box">
+<h2>Join Us This Sunday</h2>
+<p>Come and experience fellowship, worship, and the living Word of God.</p>
+<p>New India Christian Assembly (NICA)</p>
+<p>Planting Happiness – Harvesting Smiles</p>
+</div>
+</div>
+</section>
+
+<footer>
+New India Christian Assembly (NICA)<br>
+Planting Happiness – Harvesting Smiles<br><br>
+© 2026 All Rights Reserved
+</footer>
+
+<script>
+
+window.addEventListener("scroll", function(){
+    const nav = document.getElementById("navbar");
+    nav.classList.toggle("scrolled", window.scrollY > 50);
+});
+
+document.getElementById("menu-toggle").addEventListener("click", function(){
+    document.getElementById("nav-links").classList.toggle("active");
+});
+
+const reveals = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("active");
+        }
+    });
+},{threshold:0.2});
+
+reveals.forEach(reveal=>{
+    observer.observe(reveal);
+});
+
+</script>
+
+</body>
+</html>
